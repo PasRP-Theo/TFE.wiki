@@ -10,6 +10,7 @@ Concevoir un système domotique de sécurité qui permet de :
 * Détecter des intrusions grâce à des capteurs (mouvements, son, image).
 * Transmettre les données en temps réel à un serveur central.
 * Afficher les rendus (flux vidéo, alertes, capteurs) sur une application web ou mobile.
+* Sonette connécté au systeme
 
 ---
 
