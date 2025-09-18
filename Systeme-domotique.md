@@ -11,6 +11,7 @@ Concevoir un système domotique de sécurité qui permet de :
 * Transmettre les données en temps réel à un serveur central.
 * Afficher les rendus (flux vidéo, alertes, capteurs) sur une application web ou mobile.
 * Sonette connécté au systeme
+* Serrure inteligente
 
 ---
 
