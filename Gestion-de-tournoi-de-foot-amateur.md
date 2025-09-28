@@ -41,10 +41,10 @@ Créer une application web (et éventuellement mobile) qui permet à un club de 
 
 ## Technologies possibles
 
-* **Frontend** : React (ou Angular/Vue).
-* **Backend** : Node.js (Express), Django (Python) ou Laravel (PHP).
-* **Base de données** : PostgreSQL ou MySQL.
-* **Infrastructure** : hébergement sur un VPS (Docker possible).
+* **Frontend** : React
+* **Backend** : Node.js
+* **Base de données** : PostgreSQL
+* **Infrastructure** : hébergement sur un VPS
 * **Extension IoT** : un écran connecté dans le club-house affichant les scores en temps réel via Raspberry Pi.
 
 ---
