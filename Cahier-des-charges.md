@@ -466,24 +466,24 @@
 <h2>9. Critères de Réussite</h2>
 <h3>9.1 Fonctionnels</h3>
 <ul>
-<li>✅ Tous les modules principaux implémentés et fonctionnels</li>
-<li>✅ Mise à jour en temps réel opérationnelle</li>
-<li>✅ Application mobile fonctionnelle sur iOS et Android</li>
-<li>✅ Interface intuitive et ergonomique</li>
+<li>Tous les modules principaux implémentés et fonctionnels</li>
+<li>Mise à jour en temps réel opérationnelle</li>
+<li>Application mobile fonctionnelle sur iOS et Android</li>
+<li>Interface intuitive et ergonomique</li>
 </ul>
 <h3>9.2 Techniques</h3>
 <ul>
-<li>✅ Code propre et maintenable</li>
-<li>✅ Architecture évolutive</li>
-<li>✅ Sécurité implémentée</li>
-<li>✅ Performances satisfaisantes</li>
+<li>Code propre et maintenable</li>
+<li>Architecture évolutive</li>
+<li>Sécurité implémentée</li>
+<li>Performances satisfaisantes</li>
 </ul>
 <h3>9.3 Académiques</h3>
 <ul>
-<li>✅ Documentation complète et professionnelle</li>
-<li>✅ Démonstration convaincante</li>
-<li>✅ Réflexion sur les choix techniques</li>
-<li>✅ Gestion de projet rigoureuse</li>
+<li>Documentation complète et professionnelle</li>
+<li>Démonstration convaincante</li>
+<li>Réflexion sur les choix techniques</li>
+<li>Gestion de projet rigoureuse</li>
 </ul>
 <hr>
 <h2>10. Évolutions Futures Possibles</h2>
@@ -526,26 +526,6 @@ Problèmes de temps réel | Faible | Élevé | Tests précoces, technologies ép
 Complexité sous-estimée | Moyenne | Moyen | Scope réduit si nécessaire
 Bugs en production | Élevée | Moyen | Tests exhaustifs, rollback plan
 
-
-<hr>
-<h2>12. Budget Estimatif</h2>
-<h3>12.1 Coûts de développement</h3>
-<ul>
-<li>Hébergement (6 mois) : ~100-200€</li>
-<li>Nom de domaine : ~15€/an</li>
-<li>Certificat SSL : Gratuit (Let's Encrypt)</li>
-<li>Compte développeur Apple : 99€/an (si iOS)</li>
-<li>Compte développeur Google Play : 25€ (one-time)</li>
-<li>Outils de développement : Gratuit (open source)</li>
-</ul>
-<p><strong>Total estimé : 250-350€</strong></p>
-<h3>12.2 Coûts post-TFE (exploitation)</h3>
-<ul>
-<li>Hébergement : ~20-50€/mois selon usage</li>
-<li>Maintenance : À définir</li>
-<li>Support : À définir</li>
-</ul>
-<hr>
 <h2>Conclusion</h2>
 <p>Ce cahier des charges définit un système complet et ambitieux de gestion de tournois de football amateur. Le projet permet de démontrer des compétences variées en développement web, mobile, gestion de bases de données, temps réel et gestion de projet.</p>
 <p>L'approche modulaire permet de prioriser les fonctionnalités essentielles (MVP - Minimum Viable Product) tout en gardant une vision d'évolution claire pour l'avenir.</p>
