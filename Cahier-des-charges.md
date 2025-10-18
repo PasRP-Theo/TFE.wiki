@@ -8,7 +8,7 @@
 <ul>
 <li>Faciliter l'organisation et la gestion de tournois de football amateur</li>
 <li>Permettre la communication en temps réel des scores et événements</li>
-<li>Offrir une expérience utilisateur fluide pour les organisateurs, arbitres et spectateurs</li>
+<li>Offrir une expérience utilisateur fluide pour les organisateurs, arbitres, joueurs et spectateurs</li>
 <li>Centraliser toutes les informations du tournoi sur une plateforme accessible</li>
 </ul>
 <h3>1.3 Périmètre</h3>
