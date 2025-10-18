@@ -549,6 +549,5 @@ Bugs en production | Élevée | Moyen | Tests exhaustifs, rollback plan
 <h2>Conclusion</h2>
 <p>Ce cahier des charges définit un système complet et ambitieux de gestion de tournois de football amateur. Le projet permet de démontrer des compétences variées en développement web, mobile, gestion de bases de données, temps réel et gestion de projet.</p>
 <p>L'approche modulaire permet de prioriser les fonctionnalités essentielles (MVP - Minimum Viable Product) tout en gardant une vision d'évolution claire pour l'avenir.</p>
-<p><strong>Bonne chance pour votre TFE !</strong> ⚽🏆</p></body></html><!--EndFragment-->
 </body>
 </html>
