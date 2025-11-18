@@ -1,3 +1,6 @@
+## Navigation joystick dans lecran du bord du terrain et sonnette pour debut et fin match plus pqp message d'alerte genre bbq ouvert, remise des prix pause tournois etc...
+
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Cahier des Charges - Système de Gestion de Tournoi de Football Amateur</h1>
