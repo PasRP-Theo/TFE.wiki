@@ -1,4 +1,7 @@
-## Navigation joystick dans lecran du bord du terrain et sonnette pour debut et fin match plus pqp message d'alerte genre bbq ouvert, remise des prix pause tournois etc...
+## Ajout pour plus consequent 
+
+- Navigation joystick dans lecran du bord du terrain et sonnette pour debut et fin match plus pqp message d'alerte genre bbq ouvert, remise des prix pause tournois etc...
+- Systeme d'achat de ticket
 
 
 <html>
