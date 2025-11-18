@@ -3,6 +3,10 @@
 - Navigation joystick dans lecran du bord du terrain et sonnette pour debut et fin match plus pqp message d'alerte genre bbq ouvert, remise des prix pause tournois etc...
 - Systeme d'achat de ticket
 - stat avec camera et open cv
+- GoalLine Technologie détection du ballon passant la ligne, envoie un événement “but potentiel”
+- Balise NFC ( arrivé, retard, etc)
+- Buzzer / Télécommande physique pour arbitres
+- Mini-station météo locale connectée
 
 
 <html>
