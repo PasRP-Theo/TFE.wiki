@@ -12,28 +12,19 @@ L'entreprise doit disposer d'un portail web fonctionnel présentant ses formateu
 
 Nous sommes un groupe de 13 pour l'entreprise **advancedyapping**
 
-| Rôle | Étudiant(s) Responsable(s) |
+| Rôle | Responsable(s) |
 | :--- | :--- |
-| **Coordinateur de projet** | Preat Thomas |
-| **Assistant coordinateur de projet** | Girboux Thomas |
-| **Responsable sécurité** | PA, Mertens Théo, Sabaceag Denis, Ladrière Guillaume  |
-| **Responsable services web** | Preat Thomas, Fontaine Simon, Patureau Bastien, Valcke Tristan  |
-| **Responsable infrastructure** | PA, Girboux Thomas, Sabaceag Denis, Arnaud Roquet, Delime Thibault, Ladrière Guillaume, Nzeyimana Akbar |
-| **Responsable rapports** | Amory Hippolyte, Valcke Tristan, Mertens Théo, Nzeyimana Akbar, Ladrière Guillaume |
-| **Responsable ressources informatique** | Arnaud Roquet, PA, Girboux Thomas, Delime Thibault|
-| **Gestionnaire du temps/tâches** | Arnaud Roquet, Delime Thibault  |
-| **Responsable communication intergroupes** | Preat Thomas, Girboux Thomas, Amory Hippolyte  |
-| **Responsable du suivi (états des lieux)** | Amory Hippolyte, Valcke Tristan, Nzeyimana Akbar, Ladrière Guillaume |
-| **Responsable photos (+ docu)** | Girboux Thomas, Valcke Tristan, Amory Hippolyte, Nzeyimana Akbar |
+| **Réalisateur du projet** | Théo Mertens|
+| **Maitre de TFE** | Arnaud Dewulf |
 
 # Rappel des outils et réunions
 
 ### **Plateformes :** 
-- **Communication interne :** Discord.
+- **Mes informations:** Discord.
 
 - **Documentation et gestion de projet :** GitHub.
 
-- **Gestionnaire de temps :** Excel.
+- **Gestionnaire de temps :** Wiki.
  
 - **Échange avec les professeurs :** Teams.
 
