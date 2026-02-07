@@ -10,8 +10,6 @@ L'entreprise doit disposer d'un portail web fonctionnel présentant ses formateu
 
 # Membres du groupe et rôles
 
-Nous sommes un groupe de 13 pour l'entreprise **advancedyapping**
-
 | Rôle | Responsable(s) |
 | :--- | :--- |
 | **Réalisateur du projet** | Théo Mertens|
