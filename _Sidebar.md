@@ -8,8 +8,8 @@
 
 ---
 
-## 1. Rapport journalier
-- [Lundi](Rapport-Lundi)
+## 1. Rapport
+- [Cahier des charges](Cahier-des-charges)
 - [Mardi](Rapport-Mardi)
 - [Mercredi](Rapport-Mercredi)
 - [Jeudi](Rapport-Jeudi)
@@ -37,4 +37,6 @@
 ---
 
 ## 5. Autres sujets qui aurait pu m'interesser
-- [Documentation et explications](Web-Reverse-Proxy)
+- [Applications de rencontre](Applications-de-rencontre)
+- [Gestion de tournoi de foot amateur](Gestion-de-tournoi-de-foot-amateur)
+- [Station météo connectée pour cyclistes](Station-météo-connectée-pour-cyclistes)
