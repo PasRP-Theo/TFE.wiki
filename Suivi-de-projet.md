@@ -27,7 +27,7 @@ Ces choix technologiques visent à garantir le développement d’une applicatio
 
 ---
 
-## 4. Objectifs et rapport journalier
+## 4. Objectifs et rapport mensuel
 
 - [Lundi – Rapport journalier](Rapport-Lundi)
 - [Mardi – Rapport journalier](Rapport-Mardi)
