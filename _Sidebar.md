@@ -20,9 +20,8 @@
 ---
 
 ## 2. Infrastructure
-- [Topologie Réseaux et Plan d'adressage](Topologie-Réseaux)
-- [PfSense](PfSense)
-- [Certificats et sécurité](certificats-et-sécurité)
+- [Schéma DB](Schéma-DB)
+- [Sécurité](sécurité)
 
 ---
 
