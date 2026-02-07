@@ -29,3 +29,22 @@ Pour se démarquer avec un nom plus "conceptuel" :
 
 * **OmniMatch** : Le gestionnaire qui voit tout.
 * **Compete.io** : Direct et efficace.
+
+
+
+
+---
+
+---
+
+### Mes 3 favoris
+
+1. **VARonzième** : Un mélange phonétique audacieux qui fusionne "VAR" et "Onzième/Douzième". C'est très original et ça sonne comme un nom de club ou une instance officielle.
+2. **TwelveVAR** : Simple, efficace, et très "Tech". On comprend tout de suite qu'il s'agit d'un outil technologique (VAR) au service du 12ème homme (Twelve).
+3. **Varia12** : Un nom court, facile à retenir, qui fait presque penser à une version logicielle ou à une plateforme de statistiques moderne.
+
+### Les variantes "Concept"
+
+* **DuoVAR** : Pour l'idée du duo entre l'arbitre (VAR) et le public/coach (Le Douzième).
+* **VariaPitch** : Mixe l'arbitrage (Varia) et le terrain (Pitch), tout en gardant une sonorité proche du "Douzième" par le rythme.
+* **The 12th VAR** : Très explicite. Cela positionne ton application comme le "nouvel arbitre" au service de tous les acteurs du tournoi.
