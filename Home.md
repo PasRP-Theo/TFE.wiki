@@ -26,7 +26,7 @@ Nous sommes un groupe de 13 pour l'entreprise **advancedyapping**
 
 - **Gestionnaire de temps :** Wiki.
  
-- **Échange avec les professeurs :** Teams.
+- **Échange avec les professeurs :** Teams/Mail.
 
 
 
