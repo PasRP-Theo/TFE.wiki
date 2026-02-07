@@ -36,5 +36,5 @@
 
 ---
 
-## 5. WEB et Reverse Proxy
+## 5. Autres sujets qui aurait pu m'interesser
 - [Documentation et explications](Web-Reverse-Proxy)
