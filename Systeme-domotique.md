@@ -1,112 +1,133 @@
-# Cahier des Charges : Système de Surveillance "SafeHome Local"
+# Cahier des Charges : Système de Surveillance "SafeHome Local" (Full ESP32)
 
 ## 1. Présentation du Projet
 
-Le projet consiste à concevoir un système de sécurité résidentiel autonome, hébergé localement, permettant la surveillance vidéo, la détection de mouvements et la gestion centralisée via une interface physique et web.
+L'objectif est de créer un système de sécurité domestique "Low-Cost" et autonome, hébergé sur un serveur local (PC portable). Le système utilise des microcontrôleurs **ESP32-CAM** pour la capture vidéo et des **ESP32** classiques pour la détection et le contrôle physique.
 
-## 2. Objectifs du Système
+## 2. Architecture Matérielle (Hardware)
 
-* **Indépendance Cloud :** Toutes les données (vidéos, logs) restent sur le réseau local.
-* 
-**Réactivité :** Communication en temps réel entre les capteurs, le serveur et l'utilisateur.
-
-
-* **Modularité :** Possibilité d'ajouter des caméras ou des capteurs sans modifier l'architecture de base.
-* **Contrôle Physique :** Permettre l'armement/désarmement via un boîtier dédié sans dépendre d'un smartphone.
-
----
-
-## 3. Architecture Matérielle (Hardware)
-
-### 3.1 Unité Centrale (Serveur)
-
-* **Support :** PC Portable (Hôte).
-* **Rôle :** Serveur backend, gestion de la base de données, traitement des flux vidéo (FFmpeg) et stockage des enregistrements.
-
-### 3.2 Terminaux de Capture (Caméras)
-
-* **Option Haute Performance :** Caméras IP compatibles **RTSP** (ex: TP-Link Tapo, Reolink) pour une résolution 1080p/4K et vision nocturne.
-* **Option DIY :** Raspberry Pi Zero 2 W avec module caméra pour un contrôle total du flux.
-
-### 3.3 Nœuds de Détection (Capteurs)
-
-* **Microcontrôleur :** **ESP32** (Low power, Wi-Fi intégré).
-* **Capteur :** Infrarouge passif (PIR HC-SR501) pour la détection de chaleur humaine.
-
-### 3.4 Boîtier de Contrôle Central
-
-* **Cerveau :** ESP32.
-* **Affichage :** Écran OLED 1.3" ou TFT 2.4".
-* **Input :** Lecteur RFID (RC522) pour badges ou boutons poussoirs.
-* **Indicateurs :** LED RGB (Vert = Désarmé, Rouge = Armé).
-
----
-
-## 4. Architecture Logicielle (Stack Technique)
-
-S'appuyant sur ton expertise existante, le système réutilise les technologies suivantes :
+### 2.1 Serveur Central (PC Portable)
 
 * 
-**Backend :** **Node.js** avec le framework **Express** pour la logique métier.
+**Hébergement :** Serveur local (Localhost).
 
 
 * 
-**Base de données :** **PostgreSQL** pour l'historique des détections et la configuration.
+**Rôle :** Centralise les flux vidéo des ESP32, gère la logique d'alerte, stocke les images en base de données et héberge l'interface web.
 
+
+
+### 2.2 Terminaux de Capture (Caméras)
+
+* **Modèle :** **ESP32-CAM** (AI-Thinker).
+* 
+**Fonctionnalités :** * Streaming vidéo via HTTP/WebSockets vers le serveur Node.js.
+
+
+* Capture de clichés (Snapshots) en cas de détection.
+* Utilisation de la LED flash intégrée pour la vision nocturne basique.
+
+
+
+### 2.3 Nœuds de Détection (Capteurs)
+
+* **Microcontrôleur :** ESP32 DevKit V1.
+* **Capteur :** Détecteur de mouvement PIR (HC-SR501).
+* 
+**Communication :** Envoie un signal au serveur dès qu'un mouvement est détecté.
+
+
+
+### 2.4 Boîtier de Contrôle Central
 
 * 
-**Communication Temps Réel :** **Socket.io** pour la mise à jour instantanée du boîtier et du dashboard web.
+**Interface Physique :** ESP32 avec écran OLED (0.96" ou 1.3").
 
 
-* **Protocole IoT :** **MQTT** (via Mosquitto) pour la communication légère entre les ESP32 et le serveur.
+* **Contrôle :** Bouton ON/OFF physique ou lecteur RFID pour changer le statut du système.
 * 
-**Frontend :** Application Web en **React.js** (Vite) pour la visualisation.
+**Affichage :** Affiche en temps réel le statut ("ARMÉ" ou "PRÉSENT") et les alertes.
 
 
 
 ---
 
-## 5. Fonctionnalités Détaillées
+## 3. Architecture Logicielle (Stack Technique)
 
-### 5.1 Module de Gestion des États
+Le système réutilise l'architecture client-serveur détaillée dans ton analyse:
 
-* **Mode "HOME" (OFF) :**
-* Streaming live disponible.
-* Détection de mouvement active (pour les stats) mais sans alertes ni enregistrements.
-
-
-* **Mode "AWAY" (ON) :**
-* Enregistrement automatique des flux vidéo sur détection.
-* Envoi de notifications push/messages (Telegram).
-* Alerte visuelle sur le boîtier central.
+* 
+**Backend :** **Node.js** avec **Express** pour le traitement des requêtes et de la vidéo.
 
 
+* 
+**Base de données :** **PostgreSQL** pour l'historique des détections, les utilisateurs et les chemins des fichiers images.
 
-### 5.2 Interface du Boîtier Central (ESP32)
 
-* Affichage en temps réel du statut du système.
-* Affichage de la dernière zone de mouvement (ex: "Mouvement : Garage").
-* Alerte "Watchdog" : Affiche un message si une caméra ou un capteur tombe hors-ligne.
+* 
+**Temps Réel :** **Socket.io** pour la communication instantanée entre le serveur, l'interface web et le boîtier de contrôle.
 
-### 5.3 Module Vidéo (NVR Local)
 
-* **Flux Direct :** Visualisation multi-caméras sur le dashboard web.
-* **Snapshot :** Capture d'image automatique envoyée par messagerie lors d'une intrusion.
-* **Auto-Cleanup :** Suppression automatique des vieilles vidéos après X jours pour gérer l'espace disque du PC portable.
+* 
+**Frontend :** **React.js** avec **Vite** pour un tableau de bord permettant de voir les caméras en direct.
 
-### 5.4 Intelligence Additionnelle
 
-* **Reconnaissance Faciale :** Utilisation de la puissance du PC portable pour identifier les visages connus et éviter les fausses alertes.
-* **Journal d'Audit :** Historique complet de qui a armé/désarmé le système et quand (via badge RFID).
 
 ---
 
-## 6. Sécurité et Protection des Données
+## 4. Fonctionnalités Principales
+
+### 4.1 Gestion des Modes de Sécurité
 
 * 
-**Conformité :** Application des principes du RGPD (Minimisation des données et droit à l'oubli).
+**Mode HOME (Désactivé) :** * Le streaming direct reste accessible sur l'application React.
 
 
-* **Localhost :** Accès extérieur possible uniquement via un tunnel sécurisé (VPN local ou SSH) pour garantir qu'aucune vidéo ne transite sur des serveurs tiers.
+* Les capteurs de mouvement n'enregistrent aucune alerte en base de données.
+* Le boîtier ESP32 affiche "STATUT : DÉSARMÉ".
+
+
 * 
-**Authentification :** Accès au dashboard web protégé par JWT (JSON Web Token).
+**Mode AWAY (Activé) :** * Toute détection de mouvement par un ESP32 déclenche une alerte sonore sur le boîtier.
+
+
+* Le serveur Node.js ordonne à l'ESP32-CAM de capturer une image et de l'enregistrer sur le PC.
+
+
+* Le boîtier affiche "ALERTE : MOUVEMENT SALON".
+
+
+
+### 4.2 Interface de Contrôle (Boîtier ESP32)
+
+* Permet de basculer entre les modes sans utiliser d'ordinateur ou de smartphone.
+
+
+* Affiche la "santé" du système (vérifie si toutes les caméras ESP32 sont connectées au Wi-Fi).
+
+
+
+### 4.3 Dashboard Web (React)
+
+* Visualisation des flux des caméras ESP32-CAM en grille.
+
+
+* Consultation de l'historique des mouvements stockés dans PostgreSQL.
+
+
+* Bouton logiciel pour forcer l'enregistrement ou le flash de la caméra.
+
+---
+
+## 5. Sécurité et Protection des Données
+
+* 
+**Hébergement Local :** Aucune donnée n'est envoyée sur un cloud externe, garantissant la confidentialité.
+
+
+* 
+**RGPD :** Les principes de minimisation des données sont appliqués (seules les images de détection sont conservées).
+
+
+* 
+**Accès Sécurisé :** L'accès à l'interface de contrôle est protégé par un code ou un badge RFID.
