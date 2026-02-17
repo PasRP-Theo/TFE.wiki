@@ -1,76 +1,112 @@
+# Cahier des Charges : Système de Surveillance "SafeHome Local"
+
+## 1. Présentation du Projet
+
+Le projet consiste à concevoir un système de sécurité résidentiel autonome, hébergé localement, permettant la surveillance vidéo, la détection de mouvements et la gestion centralisée via une interface physique et web.
+
+## 2. Objectifs du Système
+
+* **Indépendance Cloud :** Toutes les données (vidéos, logs) restent sur le réseau local.
+* 
+**Réactivité :** Communication en temps réel entre les capteurs, le serveur et l'utilisateur.
+
+
+* **Modularité :** Possibilité d'ajouter des caméras ou des capteurs sans modifier l'architecture de base.
+* **Contrôle Physique :** Permettre l'armement/désarmement via un boîtier dédié sans dépendre d'un smartphone.
 
 ---
 
-## Projet : Système domotique connecté avec interface web/app
+## 3. Architecture Matérielle (Hardware)
 
-### Objectif
+### 3.1 Unité Centrale (Serveur)
 
-Concevoir un système domotique de sécurité qui permet de :
+* **Support :** PC Portable (Hôte).
+* **Rôle :** Serveur backend, gestion de la base de données, traitement des flux vidéo (FFmpeg) et stockage des enregistrements.
 
-* Détecter des intrusions grâce à des capteurs (mouvements, son, image).
-* Transmettre les données en temps réel à un serveur central.
-* Afficher les rendus (flux vidéo, alertes, capteurs) sur une application web ou mobile.
-* Sonette connécté au systeme
-* Serrure inteligente
+### 3.2 Terminaux de Capture (Caméras)
 
----
+* **Option Haute Performance :** Caméras IP compatibles **RTSP** (ex: TP-Link Tapo, Reolink) pour une résolution 1080p/4K et vision nocturne.
+* **Option DIY :** Raspberry Pi Zero 2 W avec module caméra pour un contrôle total du flux.
 
-### Composants techniques
+### 3.3 Nœuds de Détection (Capteurs)
 
-#### Matériel (IoT/électronique)
+* **Microcontrôleur :** **ESP32** (Low power, Wi-Fi intégré).
+* **Capteur :** Infrarouge passif (PIR HC-SR501) pour la détection de chaleur humaine.
 
-* ESP32-CAM : caméra IP low-cost, prend des photos ou envoie un flux vidéo.
-* Capteur PIR : détecteur de mouvements.
-* Microphone analogique ou I2S : détection de bruit ou surveillance audio.
-* (Optionnel) Capteurs supplémentaires : température, luminosité, ouverture de porte (contact magnétique).
+### 3.4 Boîtier de Contrôle Central
 
-#### Communication
-
-* Protocole MQTT (léger et efficace) ou HTTP REST pour envoyer les données.
-* ESP32/ESP8266 comme clients, qui envoient les données au serveur.
-* Serveur MQTT/HTTP (Mosquitto + Node.js ou Python Flask/Django).
-
-#### Interface utilisateur
-
-* Site web (React/Angular/Vue) ou application mobile (React Native/Flutter).
-* Tableau de bord avec :
-
-  * Flux vidéo de la caméra.
-  * État des capteurs (mouvement détecté, bruit, porte ouverte).
-  * Historique des événements (logs).
-  * Notifications en temps réel (web push ou application mobile).
+* **Cerveau :** ESP32.
+* **Affichage :** Écran OLED 1.3" ou TFT 2.4".
+* **Input :** Lecteur RFID (RC522) pour badges ou boutons poussoirs.
+* **Indicateurs :** LED RGB (Vert = Désarmé, Rouge = Armé).
 
 ---
 
-### Sécurité
+## 4. Architecture Logicielle (Stack Technique)
 
-* Authentification (admin et utilisateurs).
-* Chiffrement (HTTPS et éventuellement TLS pour MQTT).
-* Gestion des logs (qui s’est connecté et quand).
+S'appuyant sur ton expertise existante, le système réutilise les technologies suivantes :
 
----
+* 
+**Backend :** **Node.js** avec le framework **Express** pour la logique métier.
 
-### Architecture simplifiée
 
-1. Capteurs ESP32 qui collectent les informations (image, son, mouvement).
-2. Serveur backend (Node.js ou Django) qui centralise et stocke en base de données (PostgreSQL ou MySQL).
-3. Frontend (React ou Flutter) qui affiche un tableau de bord en temps réel.
-4. Notifications envoyées via Firebase ou système maison (email ou SMS).
+* 
+**Base de données :** **PostgreSQL** pour l'historique des détections et la configuration.
 
----
 
-### Plan de travail
+* 
+**Communication Temps Réel :** **Socket.io** pour la mise à jour instantanée du boîtier et du dashboard web.
 
-1. Mise en place du matériel (ESP32-CAM, capteurs PIR, microphone).
-2. Développement de la communication (MQTT ou HTTP) et du backend pour le stockage des données.
-3. Développement du site web (tableau de bord).
-4. Ajout du flux vidéo en streaming et de l’historique des événements.
-5. (Optionnel) Notifications push et contrôle d’actionneurs (allumage d’une LED ou d’une alarme).
+
+* **Protocole IoT :** **MQTT** (via Mosquitto) pour la communication légère entre les ESP32 et le serveur.
+* 
+**Frontend :** Application Web en **React.js** (Vite) pour la visualisation.
+
+
 
 ---
 
-### Améliorations possibles
+## 5. Fonctionnalités Détaillées
 
-* Reconnaissance faciale (OpenCV ou intelligence artificielle légère côté serveur).
-* Système d’alarme sonore ou lumineux déclenché à distance depuis l’application.
-* Intégration avec Google Home ou Alexa pour un contrôle vocal.
+### 5.1 Module de Gestion des États
+
+* **Mode "HOME" (OFF) :**
+* Streaming live disponible.
+* Détection de mouvement active (pour les stats) mais sans alertes ni enregistrements.
+
+
+* **Mode "AWAY" (ON) :**
+* Enregistrement automatique des flux vidéo sur détection.
+* Envoi de notifications push/messages (Telegram).
+* Alerte visuelle sur le boîtier central.
+
+
+
+### 5.2 Interface du Boîtier Central (ESP32)
+
+* Affichage en temps réel du statut du système.
+* Affichage de la dernière zone de mouvement (ex: "Mouvement : Garage").
+* Alerte "Watchdog" : Affiche un message si une caméra ou un capteur tombe hors-ligne.
+
+### 5.3 Module Vidéo (NVR Local)
+
+* **Flux Direct :** Visualisation multi-caméras sur le dashboard web.
+* **Snapshot :** Capture d'image automatique envoyée par messagerie lors d'une intrusion.
+* **Auto-Cleanup :** Suppression automatique des vieilles vidéos après X jours pour gérer l'espace disque du PC portable.
+
+### 5.4 Intelligence Additionnelle
+
+* **Reconnaissance Faciale :** Utilisation de la puissance du PC portable pour identifier les visages connus et éviter les fausses alertes.
+* **Journal d'Audit :** Historique complet de qui a armé/désarmé le système et quand (via badge RFID).
+
+---
+
+## 6. Sécurité et Protection des Données
+
+* 
+**Conformité :** Application des principes du RGPD (Minimisation des données et droit à l'oubli).
+
+
+* **Localhost :** Accès extérieur possible uniquement via un tunnel sécurisé (VPN local ou SSH) pour garantir qu'aucune vidéo ne transite sur des serveurs tiers.
+* 
+**Authentification :** Accès au dashboard web protégé par JWT (JSON Web Token).
