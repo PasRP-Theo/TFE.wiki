@@ -29,16 +29,6 @@
 
 ---
 
-## 3. Active Directory
-- [Documentation et explications](AD-Documentation)
-
----
-
-## 4. Monitoring
-- [Documentation et explications](Monitoring-Documentation)
-
----
-
 ## 5. Autres sujets qui aurait pu m'interesser
 - [Applications de rencontre](Applications-de-rencontre)
 - [Gestion de tournoi de foot amateur](Gestion-de-tournoi-de-foot-amateur)
