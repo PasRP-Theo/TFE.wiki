@@ -13,13 +13,6 @@
 ## 1. Rapport
 - [Cahier des charges](Cahier-des-charges)
 - [Backlog](https://github.com/users/PasRP-Theo/projects/9)
----
-- [Mardi](Rapport-Mardi)
-- [Mercredi](Rapport-Mercredi)
-- [Jeudi](Rapport-Jeudi)
-- [Vendredi](Rapport-Vendredi)
-- [Rapport final](Rapport-Final)
-
 
 ---
 
