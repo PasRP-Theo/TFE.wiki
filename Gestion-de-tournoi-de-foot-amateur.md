@@ -116,6 +116,14 @@ Créer une application web (et éventuellement mobile) qui permet à un club de 
   * Capteur sonore : mesure du volume des supporters, affiché sous forme d’“indice d’ambiance”.
 * Intérêt : original et montre une bonne maîtrise de l’électronique.
 
+Bornes d'enregistrement NFC/RFID
+Pour gérer la "validation des arrivées des équipes" que tu mentionnes avec le QR Code, tu pourrais passer au niveau supérieur avec des bracelets ou cartes NFC.
+
+Composants : Un lecteur RFID/NFC (RC522) relié à un microcontrôleur.
+
+Fonctionnement : Chaque capitaine d'équipe reçoit un bracelet à l'entrée. En le passant sur la borne, l'arrivée de l'équipe est validée automatiquement dans ta base de données PostgreSQL.
+Impact Technique : Sécurisation de l'accès et automatisation du processus d'émargement.
+
 ---
 
 ## Conclusion
