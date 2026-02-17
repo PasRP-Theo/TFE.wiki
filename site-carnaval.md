@@ -1,16 +1,144 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>Bien sûr ! Voici un <strong>cahier des charges complet au format Markdown</strong> pour ton projet <strong>Carnaval avec GPS et caméra embarquée</strong>. J’ai inclus <strong>toutes les sections importantes</strong>, fonctions, architecture, contraintes, et améliorations possibles.</p><hr><h1>Cahier des charges – Système embarqué pour le Carnaval</h1><h2>1. Contexte et objectifs</h2><p>Le carnaval du village souhaite mettre en place un système permettant :</p><ul><li><p>La <strong>géolocalisation en temps réel des chars</strong> du cortège.</p></li><li><p>La <strong>diffusion vidéo embarquée</strong> pour une immersion dans le défilé.</p></li><li><p>L’accès pour le public via un <strong>site web interactif</strong> avec carte et flux vidéo.</p></li><li><p>La collecte et l’archivage des données pour analyse post-événement.</p></li></ul><p>Ce projet vise à moderniser le carnaval, améliorer la sécurité et l’expérience des spectateurs.</p><hr><h2>2. Objectifs fonctionnels</h2><h3>2.1. Fonctionnalités principales</h3><ol><li><p><strong>Géolocalisation des chars</strong></p><ul><li><p>Suivi GPS temps réel ou quasi temps réel.</p></li><li><p>Affichage sur une carte interactive (web).</p></li><li><p>Différenciation des chars (icônes, couleurs, noms).</p></li><li><p>Historique des positions pour analyse post-carnaval.</p></li></ul></li><li><p><strong>Diffusion vidéo embarquée</strong></p><ul><li><p>Caméra installée sur un ou plusieurs chars.</p></li><li><p>Transmission vidéo en direct vers le serveur central (uniquement sur char principal ou via stockage local).</p></li><li><p>Affichage vidéo associé à la position du char sur la carte.</p></li></ul></li><li><p><strong>Interface web pour le public</strong></p><ul><li><p>Carte interactive avec les positions des chars.</p></li><li><p>Lecture du flux vidéo du char sélectionné.</p></li><li><p>Affichage des informations du char : nom, groupe, description.</p></li><li><p>Gestion multi-utilisateurs et affichage temps réel.</p></li></ul></li><li><p><strong>Interface administrateur</strong></p><ul><li><p>Gestion des chars et caméras.</p></li><li><p>Consultation des statistiques en temps réel (nombre de chars actifs, position, vitesse).</p></li><li><p>Historique des données et export CSV ou JSON.</p></li><li><p>Gestion des alertes (ex. char hors parcours, perte de signal).</p></li></ul></li></ol><hr><h3>2.2. Fonctionnalités secondaires / optionnelles</h3><ul><li><p>Notification au public via site ou app (“Le char arrive près de la place centrale”).</p></li><li><p>Vote pour le meilleur char directement depuis l’interface.</p></li><li><p>Synchronisation des vidéos et positions pour créer un <strong>replay interactif</strong> après l’événement.</p></li><li><p>Tableau de bord analytique pour les organisateurs : vitesse moyenne, temps de parcours, fréquentation.</p></li><li><p>Support multi-plateforme (desktop et mobile via PWA).</p></li></ul><hr><h2>3. Architecture technique</h2><h3>3.1. Matériel embarqué</h3><ul><li><p>Microcontrôleur / microordinateur : Raspberry Pi ou ESP32.</p></li><li><p>Module GPS (ex. NEO-6M ou NEO-M9N).</p></li><li><p>Module de communication longue portée (LoRa) ou 4G selon la disponibilité du réseau.</p></li><li><p>Caméra embarquée (optionnelle si transmission en direct).</p></li><li><p>Alimentation autonome (batterie ou connexion au char).</p></li><li><p>Boîtier de protection pour conditions extérieures.</p></li></ul><h3>3.2. Communication et réseau</h3><ul><li><p>LoRa pour la transmission des positions GPS en quasi temps réel.</p></li><li><p>4G si streaming vidéo en direct est souhaité.</p></li><li><p>Passerelle centrale (Raspberry Pi ou serveur) recevant les données LoRa.</p></li><li><p>Stockage temporaire des vidéos sur SD ou microcontrôleur si transmission directe impossible.</p></li><li><p>Serveur web central pour traitement, stockage et diffusion.</p></li></ul><h3>3.3. Serveur et backend</h3><ul><li><p>API REST pour réception des données GPS.</p></li><li><p>Base de données pour positions, utilisateurs et caméras (MySQL, PostgreSQL ou MongoDB).</p></li><li><p>WebSocket ou MQTT pour diffusion temps réel vers le site.</p></li><li><p>Authentification sécurisée pour les administrateurs (JWT).</p></li><li><p>Gestion des droits et rôles (admin / spectateur).</p></li></ul><h3>3.4. Frontend web</h3><ul><li><p>Carte interactive (Leaflet ou Google Maps).</p></li><li><p>Visualisation des positions GPS.</p></li><li><p>Lecture vidéo en direct ou lecture différée.</p></li><li><p>Interface responsive pour mobile et desktop.</p></li><li><p>Possibilité de filtrer par char, groupe ou type d’animation.</p></li></ul><hr><h2>4. Contraintes</h2><h3>4.1. Contraintes techniques</h3><ul><li><p>Couverture réseau suffisante pour tout le parcours.</p></li><li><p>Autonomie des appareils (batterie) suffisante pour la durée du défilé.</p></li><li><p>Protection contre les intempéries (pluie, poussière).</p></li><li><p>Sécurité des flux : JWT pour API, HTTPS pour site web.</p></li><li><p>Gestion de la charge serveur en cas de forte affluence sur le site web.</p></li></ul><h3>4.2. Contraintes légales et éthiques</h3><ul><li><p>Respect de la vie privée : vidéos uniquement des chars et non des spectateurs sans autorisation.</p></li><li><p>Conformité RGPD pour la collecte de données personnelles.</p></li><li><p>Consentement pour diffusion vidéo et enregistrement de participants si nécessaire.</p></li></ul><hr><h2>5. Livrables</h2><ul><li><p>Prototype complet embarqué : microcontrôleur + GPS + caméra.</p></li><li><p>Serveur central fonctionnel avec base de données.</p></li><li><p>Site web interactif pour le public.</p></li><li><p>Documentation technique complète.</p></li><li><p>Guide d’installation et manuel utilisateur.</p></li><li><p>Rapport TFE détaillé (architecture, choix techniques, tests, améliorations futures).</p></li></ul><hr><h2>6. Tests et validation</h2><ul><li><p>Test en environnement contrôlé pour la géolocalisation.</p></li><li><p>Test de transmission LoRa / 4G sur le parcours du carnaval.</p></li><li><p>Test de l’interface web sur plusieurs navigateurs et mobiles.</p></li><li><p>Simulation de perte de signal et récupération.</p></li><li><p>Vérification des droits d’accès et sécurité JWT.</p></li></ul><hr><h2>7. Améliorations possibles</h2><ul><li><p>Ajouter plusieurs caméras par char avec multi-angle.</p></li><li><p>Algorithme de détection de vitesse et alertes automatiques.</p></li><li><p>Application mobile dédiée avec notifications.</p></li><li><p>Historique complet des parcours pour analyse statistique.</p></li><li><p>Intégration d’un système de vote pour le public.</p></li></ul><hr><h2>8. Planning prévisionnel</h2>
-Étape | Durée estimée
--- | --
-Étude du cahier des charges | 1 semaine
-Choix matériel et achat | 1 semaine
-Développement backend / API | 2–3 semaines
-Développement frontend web | 2–3 semaines
-Développement embarqué (GPS / caméra) | 3 semaines
-Tests et intégration | 2 semaines
-Documentation et finalisation | 1 semaine
+# Cahier des charges – Système embarqué pour le Carnaval
 
-<hr><h2>9. Budget prévisionnel</h2><ul><li><p>Modules GPS + LoRa : 30–100 € / char</p></li><li><p>Caméra embarquée : 30–80 € / char</p></li><li><p>Microcontrôleur / Raspberry Pi : 40–100 € / char</p></li><li><p>Serveur VPS / hébergement : 20–50 €</p></li><li><p>Divers (câbles, batteries, boîtiers) : 50–100 €</p></li><li><p>Total estimé : 150–400 € par char selon configuration</p></li></ul><hr><p>Si tu veux, je peux aussi te faire <strong>un schéma technique clair en ASCII ou image</strong> montrant :</p><ul><li><p>Char avec GPS + caméra</p></li><li><p>Transmission LoRa ou 4G</p></li><li><p>Passerelle centrale</p></li><li><p>Site web et flux vidéo</p></li></ul><p>Ça donnerait un document encore plus complet pour ton TFE.</p><p>Veux‑tu que je fasse ce schéma ?</p></body></html><!--EndFragment-->
-</body>
-</html>
+## 1. Contexte et objectifs
+
+Le carnaval du village souhaite mettre en place un système permettant :
+
+- La géolocalisation en temps réel des chars du cortège.
+- La diffusion vidéo embarquée pour une immersion dans le défilé.
+- L’accès pour le public via un site web interactif avec carte et flux vidéo.
+- La collecte et l’archivage des données pour analyse post-événement.
+
+Ce projet vise à moderniser le carnaval, améliorer la sécurité et l’expérience des spectateurs.
+
+## 2. Objectifs fonctionnels
+
+### 2.1. Fonctionnalités principales
+
+1. **Géolocalisation des chars**
+   - Suivi GPS temps réel ou quasi temps réel.
+   - Affichage sur une carte interactive (web).
+   - Différenciation des chars (icônes, couleurs, noms).
+   - Historique des positions pour analyse post-carnaval.
+
+2. **Diffusion vidéo embarquée**
+   - Caméra installée sur un ou plusieurs chars.
+   - Transmission vidéo en direct vers le serveur central (ou stockage local si live impossible).
+   - Affichage vidéo associé à la position du char sur la carte.
+
+3. **Interface web pour le public**
+   - Carte interactive avec les positions des chars.
+   - Lecture du flux vidéo du char sélectionné.
+   - Affichage des informations du char : nom, groupe, description.
+   - Gestion multi-utilisateurs et affichage temps réel.
+
+4. **Interface administrateur**
+   - Gestion des chars et caméras.
+   - Consultation des statistiques en temps réel (nombre de chars actifs, position, vitesse).
+   - Historique des données et export CSV ou JSON.
+   - Gestion des alertes (ex. char hors parcours, perte de signal).
+
+### 2.2. Fonctionnalités secondaires / optionnelles
+
+- Notification au public (“Le char arrive près de la place centrale”).
+- Vote pour le meilleur char directement depuis l’interface.
+- Synchronisation des vidéos et positions pour créer un replay interactif après l’événement.
+- Tableau de bord analytique pour les organisateurs : vitesse moyenne, temps de parcours, fréquentation.
+- Support multi-plateforme (desktop et mobile via PWA).
+
+## 3. Architecture technique
+
+### 3.1. Matériel embarqué
+
+- Microcontrôleur / microordinateur : Raspberry Pi ou ESP32.
+- Module GPS (ex. NEO-6M ou NEO-M9N).
+- Module de communication longue portée (LoRa) ou 4G selon la disponibilité du réseau.
+- Caméra embarquée (optionnelle si transmission en direct).
+- Alimentation autonome (batterie ou connexion au char).
+- Boîtier de protection pour conditions extérieures.
+
+### 3.2. Communication et réseau
+
+- LoRa pour la transmission des positions GPS en quasi temps réel.
+- 4G si streaming vidéo en direct est souhaité.
+- Passerelle centrale (Raspberry Pi ou serveur) recevant les données LoRa.
+- Stockage temporaire des vidéos sur SD ou microcontrôleur si transmission directe impossible.
+- Serveur web central pour traitement, stockage et diffusion.
+
+### 3.3. Serveur et backend
+
+- API REST pour réception des données GPS.
+- Base de données pour positions, utilisateurs et caméras (MySQL, PostgreSQL ou MongoDB).
+- WebSocket ou MQTT pour diffusion temps réel vers le site.
+- Authentification sécurisée pour les administrateurs (JWT).
+- Gestion des droits et rôles (admin / spectateur).
+
+### 3.4. Frontend web
+
+- Carte interactive (Leaflet ou Google Maps).
+- Visualisation des positions GPS.
+- Lecture vidéo en direct ou lecture différée.
+- Interface responsive pour mobile et desktop.
+- Possibilité de filtrer par char, groupe ou type d’animation.
+
+## 4. Contraintes
+
+### 4.1. Contraintes techniques
+
+- Couverture réseau suffisante pour tout le parcours.
+- Autonomie des appareils (batterie) suffisante pour la durée du défilé.
+- Protection contre les intempéries (pluie, poussière).
+- Sécurité des flux : JWT pour API, HTTPS pour site web.
+- Gestion de la charge serveur en cas de forte affluence sur le site web.
+
+### 4.2. Contraintes légales et éthiques
+
+- Respect de la vie privée : vidéos uniquement des chars et non des spectateurs sans autorisation.
+- Conformité RGPD pour la collecte de données personnelles.
+- Consentement pour diffusion vidéo et enregistrement de participants si nécessaire.
+
+## 5. Livrables
+
+- Prototype complet embarqué : microcontrôleur + GPS + caméra.
+- Serveur central fonctionnel avec base de données.
+- Site web interactif pour le public.
+- Documentation technique complète.
+- Guide d’installation et manuel utilisateur.
+- Rapport TFE détaillé (architecture, choix techniques, tests, améliorations futures).
+
+## 6. Tests et validation
+
+- Test en environnement contrôlé pour la géolocalisation.
+- Test de transmission LoRa / 4G sur le parcours du carnaval.
+- Test de l’interface web sur plusieurs navigateurs et mobiles.
+- Simulation de perte de signal et récupération.
+- Vérification des droits d’accès et sécurité JWT.
+
+## 7. Améliorations possibles
+
+- Ajouter plusieurs caméras par char avec multi-angle.
+- Algorithme de détection de vitesse et alertes automatiques.
+- Application mobile dédiée avec notifications.
+- Historique complet des parcours pour analyse statistique.
+- Intégration d’un système de vote pour le public.
+
+## 8. Planning prévisionnel
+
+| Étape | Durée estimée |
+|-------|---------------|
+| Étude du cahier des charges | 1 semaine |
+| Choix matériel et achat | 1 semaine |
+| Développement backend / API | 2–3 semaines |
+| Développement frontend web | 2–3 semaines |
+| Développement embarqué (GPS / caméra) | 3 semaines |
+| Tests et intégration | 2 semaines |
+| Documentation et finalisation | 1 semaine |
+
+## 9. Budget prévisionnel
+
+- Modules GPS + LoRa : 30–100 € / char
+- Caméra embarquée : 30–80 € / char
+- Microcontrôleur / Raspberry Pi : 40–100 € / char
+- Serveur VPS / hébergement : 20–50 €
+- Divers (câbles, batteries, boîtiers) : 50–100 €
+- Total estimé : 150–400 € par char selon configuration
