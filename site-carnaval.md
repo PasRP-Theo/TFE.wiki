@@ -142,3 +142,8 @@ Ce projet vise à moderniser le carnaval, améliorer la sécurité et l’expér
 - Serveur VPS / hébergement : 20–50 €
 - Divers (câbles, batteries, boîtiers) : 50–100 €
 - Total estimé : 150–400 € par char selon configuration
+
+https://www.amazon.com.be/-/en/gp/product/B0BZN2DNR9/ref=sw_img_1?smid=A2R18JK90QTW4&psc=1
+
+https://claude.ai/chat/f743e49e-8fca-4a4a-88b7-afd0f0326c24
+theo2
