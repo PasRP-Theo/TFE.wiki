@@ -19,6 +19,7 @@
 ## 2. Infrastructure
 - [Schéma DB](Schéma-DB)
 - [Sécurité](sécurité)
+- [Déploiement](deploy)
 
 ---
 
